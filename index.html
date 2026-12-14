@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07472f">
+<title>一竿 · 惠州路亚野钓指南</title>
+<meta name="description" content="深圳出发，惠州野钓。按鱼种、水域、水色与水深，选路亚竿轮、主线前导和拟饵，查看天气、标记钓位、记录鱼获。">
+<link rel="icon" href="mark.webp">
+<link rel="preload" href="river4.webp" as="image">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="map/leaflet.css">
+<link rel="stylesheet" href="lure.css">
+<script src="map/leaflet.js" defer></script>
+<script src="field.js" defer></script>
+<script src="lure.js" defer></script>
+<script src="trip.js" defer></script>
+<link rel="stylesheet" href="river.css">
+<script src="log.js" defer></script>
+<script src="river.js" defer></script>
+<script src="cast.js" defer></script>
+<script src="kit.js" defer></script>
+<link rel="stylesheet" href="expo.css">
+<script src="expo.js" defer></script>
+<script src="suite.js" defer></script>
+<link rel="stylesheet" href="places.css">
+<script src="places.js" defer></script>
+<script src="final.js" defer></script>
+</head>
+<body>
+<header id="top">
+<nav class="wrap" aria-label="主导航">
+<a class="brand" href="#explore" aria-label="一竿首页"><img src="mark.webp" alt="">一竿</a>
+<div class="tabs">
+<a href="#explore">探索钓点</a><a href="#trip">出钓计划</a><a href="#home">路亚配钓</a><a href="#clinic">实战课堂</a><a href="#book">路亚百科</a><a href="#diary">作钓日记</a>
+</div>
+<a id="bag4" href="#gear"><svg class="icon"><use href="icons.svg#Backpack"/></svg>我的装备</a>
+<a id="mine" aria-label="我的方案" title="我的方案" href="#plans"><svg class="icon" aria-hidden="true"><use href="icons.svg#Bookmark"/></svg><span id="num" hidden></span></a>
+<button id="theme" data-action="theme" aria-label="夜钓模式"></button>
+</nav>
+<nav id="dock" aria-label="手机导航"></nav>
+</header>
+<div id="home">
+<section class="hero">
+<div class="wrap"><h1>今天，去哪路亚？</h1><div class="heroActions"><a href="#forecast"><svg class="icon"><use href="icons.svg#CalendarDays"/></svg>哪天出钓</a><a href="#clinic"><svg class="icon"><use href="icons.svg#LifeBuoy"/></svg>没口怎么办</a></div></div>
+</section>
+<div class="wrap weather" id="weather"></div>
+<div id="alert" class="wrap" hidden></div>
+<div class="wrap" id="ownRig" hidden></div>
+<main class="wrap">
+<section class="card setup" id="conditions" aria-label="作钓条件">
+<div class="title"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#SlidersHorizontal"/></svg>作钓条件</h2>
+<div class="riglinks"><a href="#gear"><svg class="icon"><use href="icons.svg#Backpack"/></svg>我的装备</a><button id="reset" data-action="reset"><svg class="icon" aria-hidden="true"><use href="icons.svg#RotateCcw"/></svg>重置</button></div></div>
+<div id="choices"></div>
+</section>
+<section id="result" class="card" aria-label="推荐方案">
+<div class="scene"><div class="caption">
+<h2><svg class="icon" aria-hidden="true"><use href="icons.svg#Sparkle"/></svg><span id="recTitle">推荐方案</span></h2>
+<div id="combo"></div></div><img alt="" id="large"></div>
+<div class="details" id="details"></div>
+<div class="savezone"><button class="primary" data-action="save" id="save"></button></div>
+</section>
+</main>
+<section class="wrap card field" id="play" aria-label="实钓手法"></section>
+<div class="wrap aux" id="extraActions"></div>
+<section class="wrap shortcuts" id="shortcuts" aria-label="常用工具"></section>
+</div>
+<div id="pages" class="wrap" hidden></div>
+<footer class="wrap"><button data-action="offline">下载离线攻略</button><span>一竿 · 水域图片为示意，非现场实拍</span><button data-action="rules">惠州垂钓规定</button><a href="hand.html">手竿配钓</a><button data-action="storage">本地数据与备份</button></footer>
+<dialog id="dialog" aria-labelledby="modalTitle">
+<div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" data-action="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#X"/></svg></button></div>
+<div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+<span class="sr" id="live" aria-live="polite"></span>
+</body>
+</html>

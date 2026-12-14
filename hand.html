@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#084a32">
+<title>一竿 · 淡水配钓助手</title>
+<meta name="description" content="按水域、鱼种和季节搭配手竿、鱼饵和钓位，收藏自己的淡水岸钓方案。">
+<link rel="icon" href="mark.webp">
+<link rel="preload" href="lake.webp" as="image">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="主导航">
+    <a class="brand" href="./" aria-label="回到路亚首页"><img src="mark.webp" alt="">一竿</a>
+    <a href="#conditions" class="active" aria-current="page">手竿配钓</a>
+    <button id="guide">鱼种图鉴</button>
+    <button id="mine"><svg class="icon" aria-hidden="true"><use href="icons.svg#Bookmark"/></svg>我的方案<span id="num" hidden></span></button>
+  </nav>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <h1>今天手竿怎么钓？</h1>
+    <p>选好水域和目标鱼，<span>搭配适合你的钓竿与鱼饵。</span></p>
+  </div>
+</section>
+<main class="wrap">
+  <section class="card setup" id="conditions" aria-labelledby="settings">
+    <div class="title">
+      <h2 id="settings"><svg class="icon" aria-hidden="true"><use href="icons.svg#SlidersHorizontal"/></svg>作钓条件</h2>
+      <button id="reset"><svg class="icon" aria-hidden="true"><use href="icons.svg#RotateCcw"/></svg>重置</button>
+    </div>
+    <div id="choices"></div>
+  </section>
+  <section id="result" class="card" aria-label="推荐方案">
+    <div class="scene">
+      <div class="caption">
+        <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#Sparkle"/></svg>推荐方案</h2>
+        <div id="combo"></div>
+        <span id="season"></span>
+      </div>
+      <img alt="" id="large">
+    </div>
+    <div class="details" id="details"></div>
+    <div class="savezone"><button class="primary" id="save"></button></div>
+  </section>
+</main>
+<footer class="wrap"><a style="font-weight:bold;color:var(--pine)" href="./">返回路亚助手</a> · 仅供淡水手竿岸钓参考。出发前请确认当地禁钓区、禁渔期及用饵规定，远离高压线和危险岸段。</footer>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="icons.svg#X"/></svg></button></div>
+  <div id="inside"></div>
+</dialog>
+<div role="status" id="toast"></div>
+<span id="live" class="sr" aria-live="polite"></span>
+</body></html>
